@@ -8,7 +8,7 @@ Project: `vjpzoqwnuqukpynxvbaz` (the user-selected `club-chatbot` project).
 | `202611280002_inventory_read_rpcs.sql` | `20261128115834` | applied |
 | `202611280003_reject_empty_order_lines.sql` | `20261128120410` | applied |
 | `202611280004_index_exercise_foreign_keys.sql` | `20261128120539` | applied |
-| `202611280004_index_exercise_foreign_keys.sql` | `20261128120539` | applied |
+| `20261128142852_topic_chatbot_checkpoint_schema.sql` | `20261128142852` | applied |
 
 The project already had `public.checkpoints`, `public.checkpoint_blobs`,
 `public.checkpoint_writes`, `public.checkpoint_migrations`, and
@@ -23,8 +23,10 @@ must not run setup/migrations at runtime.
 
 The initial project advisory also found RLS disabled on the pre-existing
 `public.checkpoint_*` and `public.club_conversations` tables. Those tables
-contain existing data and were left untouched; the exercise uses its own
-RLS-protected checkpoint tables.
+contain existing data and were left untouched; the inventory exercise uses its
+own RLS-protected checkpoint tables. The separate Curious Minds chatbot uses
+the non-API `topic_chatbot_checkpoints` schema; its four checkpoint tables are
+created there by pinned `PostgresSaver.setup()` on first run.
 
 Stage 1 verification passed: 12 products, 4 suppliers, 2,160 daily sales,
 5 messages, 6 dual-sourced SKUs, 1 annotated PEN-BLU sale, checkpoint schema

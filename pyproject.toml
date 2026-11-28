@@ -16,5 +16,5 @@ dependencies = [
 test = ["pytest==9.2.0", "psycopg[binary]==3.3.9"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "topic_chatbot/tests"]
 markers = ["integration: uses an explicitly configured empty TEST_DATABASE_URL"]
