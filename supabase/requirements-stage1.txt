@@ -1,0 +1,4 @@
+# Checkpoint schema frozen from the official 3.2.1 release.
+langgraph-checkpoint-postgres==3.2.1
+langgraph-checkpoint==4.3.2
+langgraph==1.2.22
